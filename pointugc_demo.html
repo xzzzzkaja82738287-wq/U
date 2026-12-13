@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b16">
+<title>PointUGC — UGC Rewards</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#090b16;--panel:#111629;--panel2:#171e35;--line:#28304b;--muted:#929bb7;--white:#f6f7ff;--violet:#9b87ff;--cyan:#67e7df;--lime:#a8f078}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 12% 0%,#6d52c52a,transparent 35%),radial-gradient(ellipse at 92% 18%,#35c7c022,transparent 30%),linear-gradient(#ffffff04 1px,transparent 1px),linear-gradient(90deg,#ffffff04 1px,transparent 1px);background-size:auto,auto,44px 44px,44px 44px;mask-image:linear-gradient(to bottom,#000,transparent 80%);z-index:-1}
+a{color:inherit}.shell{max-width:1180px;margin:auto;padding:22px 24px 64px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:8px 0 24px;border-bottom:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:11px;font:700 21px 'Space Grotesk';letter-spacing:-.7px}.brandmark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--violet),#6254d8);display:grid;place-items:center;box-shadow:0 6px 24px #8170ff55}.brandmark svg{width:21px}
+.navlinks{display:flex;gap:26px;color:var(--muted);font-size:13px;font-weight:700}.navlinks a{text-decoration:none;transition:.2s}.navlinks a:hover{color:white}
+.navright{display:flex;align-items:center;gap:10px}.live{font-size:12px;color:#a8f078;background:#a8f07812;border:1px solid #a8f07835;padding:8px 12px;border-radius:30px}
+.live i{display:inline-block;width:6px;height:6px;background:var(--lime);border-radius:50%;margin-right:7px;box-shadow:0 0 10px var(--lime)}
+.hero{padding:55px 0 35px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #8e7bff55;background:#8e7bff12;color:#c6bcff;border-radius:30px;padding:8px 12px;font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
+h1{font:700 clamp(42px,6.2vw,72px)/.99 'Space Grotesk';letter-spacing:-3.8px;margin:22px 0 17px}h1 em{font-style:normal;background:linear-gradient(95deg,#b7aaff 5%,#77e7df 90%);background-clip:text;color:transparent}
+.lead{font-size:16px;line-height:1.75;color:var(--muted);max-width:520px;margin:0}
+.hero-card{position:relative;min-height:260px;border:1px solid #ffffff1a;border-radius:26px;padding:25px;background:linear-gradient(145deg,#222749,#141a2e 65%,#102b32);overflow:hidden;box-shadow:0 28px 80px #0005}
+.hero-card:before{content:"";position:absolute;width:260px;height:260px;right:-60px;top:-100px;border-radius:50%;background:#a18bff25;filter:blur(8px)}
+.orbit{position:absolute;width:190px;height:190px;border:1px solid #b5a9ff30;border-radius:50%;right:34px;top:32px;box-shadow:0 0 45px #a18bff10,inset 0 0 35px #a18bff0c}
+.coin{position:absolute;right:82px;top:78px;width:95px;height:95px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff4b0,#ffcc5e 40%,#b86a24 100%);box-shadow:0 0 50px #ffc45b66,inset 0 0 0 6px #fff3a344;color:#80501d;font:700 46px 'Space Grotesk';transform:rotate(-12deg);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px) rotate(-5deg)}}
+.hero-card .mini{position:relative;color:#b8c0dc;font-size:11px;font-weight:800;letter-spacing:1.3px}.hero-card strong{position:relative;display:block;font:700 28px 'Space Grotesk';margin-top:8px}.hero-card p{position:relative;color:#aab4d1;font-size:13px;max-width:210px;line-height:1.6}
+.statline{position:absolute;left:25px;right:25px;bottom:22px;border-top:1px solid #ffffff1c;padding-top:13px;display:flex;justify-content:space-between;color:#b5bfdc;font-size:12px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:28px 0 15px}.section-head h2{font:700 23px 'Space Grotesk';margin:0;letter-spacing:-.7px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.dashboard{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:linear-gradient(145deg,#151c31,#101627);border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:0 15px 50px #0002}
+.paneltop{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1px}
+.pill{border:1px solid #ffffff1a;border-radius:30px;padding:6px 9px;font-size:10px;letter-spacing:.2px;color:#c4cce2}
+.balance{font:700 clamp(39px,5vw,55px)/1.1 'Space Grotesk';letter-spacing:-2px;margin:18px 0 5px}.balance span{font-size:15px;letter-spacing:1px;color:var(--cyan)}
+.earn{font-size:12px;color:var(--lime);font-weight:700}.progresswrap{margin-top:25px}.progresslabels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:9px}.track{height:9px;background:#252d46;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,var(--violet),var(--cyan));box-shadow:0 0 15px #8e7bff77;transition:width .3s}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.stat{background:#ffffff06;border:1px solid #ffffff0d;border-radius:13px;padding:12px}.stat b{display:block;font:700 17px 'Space Grotesk'}.stat small{color:var(--muted);font-size:10px}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:16px}.product{position:relative;overflow:hidden;background:linear-gradient(145deg,#191f36,#111729);border:1px solid var(--line);border-radius:22px;padding:17px;transition:transform .25s,border-color .25s}.product:hover{transform:translateY(-4px);border-color:#8375e8}
+.productvisual{height:190px;border-radius:16px;background:radial-gradient(circle at 50% 40%,#6556a64a,transparent 58%),linear-gradient(145deg,#242a49,#151a2d);display:grid;place-items:center;position:relative;overflow:hidden}
+.productvisual:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff10;border-radius:50%}
+.productvisual a{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;color:#bdb2ff;font-size:12px;z-index:2}
+.productvisual img{width:100%;height:100%;object-fit:contain;position:relative;z-index:1;padding:13px}
+.productname{font:700 17px 'Space Grotesk';margin:16px 0 4px}.productmeta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.price{color:var(--cyan);font-weight:800;font-size:15px;margin:15px 0}
+button{border:0;cursor:pointer;font:700 13px 'DM Sans';border-radius:12px;padding:13px 15px;transition:transform .2s,filter .2s;width:100%}button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.1)}button:disabled{cursor:not-allowed;opacity:.42}
+.primary{color:#0b1020;background:linear-gradient(100deg,#b5a5ff,#72e6dd);box-shadow:0 8px 24px #8d7aff25}.subbtn{color:#e7eaff;background:#252e49;border:1px solid #ffffff12;margin-top:9px}
+.status{min-height:22px;margin-top:9px;color:var(--lime);font-size:11px;line-height:1.5}
+.info{margin-top:20px;border:1px solid #ffffff12;border-radius:16px;padding:15px 17px;color:var(--muted);font-size:11px;line-height:1.65;background:#ffffff05}
+footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid #ffffff12;margin-top:38px;padding-top:18px;color:#77819e;font-size:11px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:40px}.hero-card{min-height:230px}.dashboard{grid-template-columns:1fr}.navlinks{display:none}.shop{grid-template-columns:1fr}.productvisual{height:220px}h1{letter-spacing:-2.5px}.shell{padding:16px 16px 45px}}
+</style></head>
+<body><div class="shell">
+<nav><div class="brand"><div class="brandmark"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 14.7 9l6.5 3-6.5 3-2.7 6.2L9.3 15 2.8 12l6.5-3L12 2.8Z" stroke="white" stroke-width="1.7" stroke-linejoin="round"/></svg></div>Point<span style="color:var(--cyan)">UGC</span></div>
+<div class="navlinks"><a href="#earn">Мой баланс</a><a href="#shop">Магазин</a><a href="#about">Как это работает</a></div><div class="navright"><div class="live"><i></i>СИСТЕМА АКТИВНА</div></div></nav>
+<header class="hero"><div><div class="eyebrow">✦ UGC REWARDS PLATFORM</div><h1>Время — это<br><em>поинты.</em></h1><p class="lead">Оставайся на сайте, собирай поинты и обменивай их на эксклюзивные предметы из Roblox Marketplace.</p></div>
+<div class="hero-card"><div class="mini">ТВОЙ ПУТЬ К НАГРАДЕ</div><strong>Earn. Collect.<br>Unlock.</strong><p>Каждая секунда приближает тебя к следующему UGC.</p><div class="orbit"></div><div class="coin">P</div><div class="statline"><span>✦ +1 POINT / SEC</span><span>POINTUGC • 2026</span></div></div></header>
+<div class="section-head" id="earn"><div><h2>Твой кабинет</h2><p>Твой прогресс в реальном времени</p></div><span class="pill">ЛИЧНАЯ СТАТИСТИКА</span></div>
+<div class="dashboard"><section class="panel"><div class="paneltop"><span>ТЕКУЩИЙ БАЛАНС</span><span class="pill">● LIVE COUNTER</span></div><div class="balance"><span id="points">0</span> <span>PTS</span></div><div class="earn">↗ +1 поинт за каждую секунду</div><div class="progresswrap"><div class="progresslabels"><span>Прогресс до первой награды</span><b id="progressText">0%</b></div><div class="track"><div class="fill" id="bar"></div></div></div><div class="stats"><div class="stat"><b id="toGo">100 000</b><small>ПОИНТОВ ДО UGC</small></div><div class="stat"><b>+1 / сек</b><small>СКОРОСТЬ НАЧИСЛЕНИЯ</small></div></div></section>
+<section class="panel"><div class="paneltop"><span>ТВОЯ АКТИВНОСТЬ</span><span class="pill">SESSION</span></div><div style="font:700 28px 'Space Grotesk';margin:19px 0 5px" id="sessionTime">00:00:00</div><div style="color:var(--muted);font-size:12px">Время в текущей сессии</div><div class="info" style="margin-top:23px">Поинты начисляются, пока страница открыта. Баланс хранится в этом браузере на этом устройстве.</div><button class="subbtn" id="reset">Сбросить демо-баланс</button></section></div>
+<div class="section-head" id="shop"><div><h2>Магазин наград</h2><p>Выбери предмет и копи на него поинты</p></div><span class="pill">1 ПРЕДМЕТ</span></div>
+<div class="shop"><article class="product"><div class="productvisual"><a href="https://www.roblox.com/catalog/74371500385095" target="_blank" rel="noopener" aria-label="Открыть предмет Roblox"><img id="ugcImage" alt="Превью UGC из Roblox Marketplace" src="https://www.roblox.com/asset-thumbnail/image?assetId=74371500385095&width=420&height=420&format=png"></a></div><div class="productname" id="ugcName">Загрузка предмета…</div><div class="productmeta"><span>ID: 74371500385095</span><span>ROBLOX UGC</span></div><div class="productmeta" style="margin-top:7px"><span id="ugcCopies">Загружаем количество копий…</span><span id="ugcRemaining"></span></div><div class="price">100 000 POINTS</div><button class="primary" id="buy" disabled>Нужно ещё 100 000 поинтов</button><div class="status" id="status" aria-live="polite"></div></article>
+<div class="product" style="display:flex;flex-direction:column;justify-content:space-between"><div><div class="eyebrow">КАК ПОЛУЧИТЬ НАГРАДУ</div><h3 style="font:700 25px 'Space Grotesk';line-height:1.15;margin:20px 0 10px">Три шага до<br><span style="color:var(--cyan)">твоего UGC.</span></h3><p style="color:var(--muted);font-size:13px;line-height:1.8">01 — Оставь сайт открытым.<br>02 — Собирай поинты автоматически.<br>03 — Накопи нужную сумму и нажми обмен.</p></div><div class="info">Пока это демонстрационный магазин: кнопка обмена не выдаёт предмет в Roblox. Для реальной выдачи нужна серверная система и официально разрешённый способ передачи предмета.</div></div></div>
+<div class="info" id="about">⚡ <b style="color:#e8eaff">Важно:</b> Поинты в этой версии — демонстрационные баллы браузера, а не валюта Roblox. Они сохраняются только в этом браузере и не синхронизируются между устройствами.</div>
+<footer><span>© 2026 PointUGC. Fan-made rewards prototype.</span><span>Не является официальным продуктом Roblox.</span></footer>
+</div>
+<script>
+const KEY='pointugc_demo_points_v1',TARGET=100000;
+let points=Math.max(0,Number(localStorage.getItem(KEY)||0));
+let startedAt=Date.now(),lastTick=Date.now();
+const $=id=>document.getElementById(id),fmt=n=>Math.floor(n).toLocaleString('ru-RU');
+function render(){
+ $('points').textContent=fmt(points);
+ const pct=Math.min(100,points/TARGET*100);
+ $('bar').style.width=pct+'%';$('progressText').textContent=Math.floor(pct)+'%';
+ $('toGo').textContent=fmt(Math.max(0,TARGET-points));
+ $('buy').disabled=points<TARGET;
+ $('buy').textContent=points>=TARGET?'Обменять за 100 000 поинтов':`Нужно ещё ${fmt(TARGET-points)} поинтов`;
+ localStorage.setItem(KEY,String(points));
+}
+setInterval(()=>{
+ const now=Date.now(),elapsed=Math.floor((now-lastTick)/1000);
+ if(elapsed>0){points+=elapsed;lastTick+=elapsed*1000;render()}
+ const s=Math.floor((now-startedAt)/1000),h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),sec=String(s%60).padStart(2,'0');
+ $('sessionTime').textContent=`${h}:${m}:${sec}`;
+},250);
+$('buy').addEventListener('click',()=>{if(points<TARGET)return;points-=TARGET;render();$('status').textContent='Демо-обмен выполнен. Реальная выдача UGC пока не подключена.'});
+$('reset').addEventListener('click',()=>{if(confirm('Сбросить баланс в этом браузере?')){points=0;$('status').textContent='Баланс сброшен.';render()}});
+$('ugcImage').addEventListener('error',function(){this.style.display='none';this.parentElement.textContent='Открыть предмет в Roblox ↗'});
+async function loadRobloxItem(){
+ try{
+  const r=await fetch('https://catalog.roblox.com/v1/catalog/items/74371500385095/details?itemType=Asset',{headers:{Accept:'application/json'}});
+  if(!r.ok)throw Error('Marketplace unavailable');
+  const item=await r.json();
+  $('ugcName').textContent=item.name||'UGC из Roblox Marketplace';
+  $('ugcCopies').textContent=Number.isFinite(Number(item.totalQuantity))?`Всего копий: ${fmt(item.totalQuantity)}`:'Тираж не указан Roblox';
+  $('ugcRemaining').textContent=Number.isFinite(Number(item.unitsAvailableForConsumption))?`Осталось: ${fmt(item.unitsAvailableForConsumption)}`:'';
+ }catch(e){$('ugcName').textContent='UGC #74371500385095';$('ugcCopies').textContent='Данные Marketplace недоступны';$('ugcRemaining').textContent='Открой предмет на Roblox для проверки'}
+}
+render();loadRobloxItem();
+</script></body></html>
